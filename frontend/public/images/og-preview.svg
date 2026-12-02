@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#080B14"/>
+  <circle cx="960" cy="180" r="240" fill="#655BFF" fill-opacity="0.16"/>
+  <circle cx="240" cy="520" r="220" fill="#00D9FF" fill-opacity="0.12"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" stroke="#655BFF" stroke-opacity="0.35" stroke-width="2" fill="#101727" fill-opacity="0.65"/>
+  <text x="110" y="190" fill="#00D9FF" font-family="monospace" font-size="24" letter-spacing="4">THE DIGITAL UNIVERSE OF PRAHASPATHI</text>
+  <text x="110" y="295" fill="#F8FAFC" font-family="sans-serif" font-weight="700" font-size="76">PRAHASPATHI V S</text>
+  <text x="110" y="365" fill="#A78BFA" font-family="sans-serif" font-weight="500" font-size="34">AI &amp; Data Science Engineer • Full-Stack Developer</text>
+  <text x="110" y="455" fill="#94A3B8" font-family="sans-serif" font-size="26">Turning Data Into Intelligence. Turning Ideas Into Reality.</text>
+</svg>

@@ -1,0 +1,347 @@
+{
+  "hero": {
+    "intro": "HELLO WORLD! I'M",
+    "name": "PRAHASPATHI V S",
+    "roles": [
+      "AI & DATA SCIENCE ENGINEER",
+      "ASPIRING DATA ANALYST",
+      "AI APPLICATION DEVELOPER",
+      "FULL-STACK DEVELOPER"
+    ],
+    "tagline": "Turning Data Into Intelligence. Turning Ideas Into Reality.",
+    "description": "I'm an Artificial Intelligence & Data Science student passionate about building intelligent applications, exploring data-driven solutions, and developing technology that creates real-world impact.",
+    "scrollHint": "SCROLL TO EXPLORE ↓"
+  },
+  "introSection": {
+    "headline": "I BUILD THINGS THAT THINK.",
+    "support": "From intelligent data analysis to AI-powered applications, I enjoy transforming complex problems into simple, useful, and scalable solutions.",
+    "pillars": [
+      {
+        "number": "01",
+        "title": "DATA INTELLIGENCE",
+        "description": "Turning raw datasets into meaningful business insights.",
+        "tags": ["EDA", "Statistical Profiling", "Power BI", "Pandas"]
+      },
+      {
+        "number": "02",
+        "title": "ARTIFICIAL INTELLIGENCE",
+        "description": "Building intelligent systems using AI, NLP, and machine learning.",
+        "tags": ["Generative AI", "Agentic Workflows", "NLP", "Deep Learning"]
+      },
+      {
+        "number": "03",
+        "title": "FULL-STACK DEVELOPMENT",
+        "description": "Transforming ideas into functional digital products.",
+        "tags": ["React.js", "MERN Stack", "Flask", "REST APIs"]
+      }
+    ]
+  },
+  "about": {
+    "heading": "BEYOND THE CODE.",
+    "paragraphs": [
+      "I'm Prahaspathi V S, a B.Tech Artificial Intelligence and Data Science student at KIT, Coimbatore.",
+      "I am passionate about Data Analytics, Artificial Intelligence, Machine Learning, and full-stack application development.",
+      "I enjoy experimenting with new technologies, building practical projects, and solving programming challenges.",
+      "My journey is driven by curiosity, continuous learning, and the desire to build technology that makes a difference."
+    ],
+    "education": {
+      "institution": "KIT – Kalaignarkarunanidhi Institute of Technology",
+      "degree": "B.Tech Artificial Intelligence & Data Science",
+      "period": "2024–2028",
+      "cgpa": "7.44/10",
+      "location": "Karur, Tamil Nadu, India"
+    },
+    "academicTimeline": [
+      {
+        "year": "2024",
+        "phase": "Foundation",
+        "title": "Enrolled in B.Tech AI & Data Science",
+        "detail": "Started engineering studies at KIT, Coimbatore, building core foundations in Python, Java, and algorithmic problem solving."
+      },
+      {
+        "year": "2025",
+        "phase": "Exploration & Core AI",
+        "title": "Data Structures, NLP & AI Essentials",
+        "detail": "Solved hundreds of competitive programming challenges on CodeChef & LeetCode while completing Coursera AI Essentials."
+      },
+      {
+        "year": "2026",
+        "phase": "Applied Engineering",
+        "title": "Data Analytics Internship & Agentic AI",
+        "detail": "Completed offline Data Analytics internship at Edufyi Techsolutions, built DataPilot AI & Senti-AI, and earned Cloud credentials."
+      },
+      {
+        "year": "2028",
+        "phase": "Milestone",
+        "title": "B.Tech Graduation Target",
+        "detail": "Advancing towards production-scale AI systems, data engineering, and full-stack intelligent products."
+      }
+    ]
+  },
+  "counters": [
+    {
+      "id": "lc-solved",
+      "value": 200,
+      "suffix": "+",
+      "label": "LeetCode Problems Solved",
+      "platform": "LeetCode"
+    },
+    {
+      "id": "cc-solved",
+      "value": 350,
+      "suffix": "+",
+      "label": "CodeChef Problems Solved",
+      "platform": "CodeChef"
+    },
+    {
+      "id": "cc-contests",
+      "value": 51,
+      "suffix": "",
+      "label": "CodeChef Contests",
+      "platform": "CodeChef"
+    },
+    {
+      "id": "lc-rating",
+      "value": 1520,
+      "suffix": "",
+      "label": "Maximum LeetCode Rating",
+      "platform": "LeetCode"
+    },
+    {
+      "id": "cc-rating",
+      "value": 1168,
+      "suffix": "",
+      "label": "Maximum CodeChef Rating",
+      "platform": "CodeChef"
+    }
+  ],
+  "expertise": {
+    "heading": "THE TOOLS BEHIND MY IDEAS.",
+    "categories": [
+      {
+        "id": "programming",
+        "title": "PROGRAMMING",
+        "accent": "#655BFF",
+        "skills": [
+          { "name": "Python", "tag": "Core AI & Data" },
+          { "name": "Java", "tag": "DSA & OOP" },
+          { "name": "JavaScript", "tag": "Web & Frontend" },
+          { "name": "SQL", "tag": "Querying" },
+          { "name": "MySQL", "tag": "Relational DB" }
+        ]
+      },
+      {
+        "id": "data-analytics",
+        "title": "DATA ANALYTICS",
+        "accent": "#00D9FF",
+        "skills": [
+          { "name": "Power BI", "tag": "Dashboards" },
+          { "name": "MS Excel", "tag": "Workbooks" },
+          { "name": "Pandas", "tag": "DataFrames" },
+          { "name": "NumPy", "tag": "Numerical Ops" }
+        ]
+      },
+      {
+        "id": "ai-ml",
+        "title": "AI & MACHINE LEARNING",
+        "accent": "#A78BFA",
+        "skills": [
+          { "name": "Generative AI", "tag": "Agentic Systems" },
+          { "name": "Machine Learning", "tag": "Predictive Models" },
+          { "name": "Deep Learning", "tag": "Neural Nets" },
+          { "name": "NLP", "tag": "Sentiment & Text" }
+        ]
+      },
+      {
+        "id": "web-dev",
+        "title": "WEB DEVELOPMENT",
+        "accent": "#655BFF",
+        "skills": [
+          { "name": "React.js", "tag": "Interactive UI" },
+          { "name": "MERN Stack", "tag": "Full-Stack" },
+          { "name": "Flask", "tag": "Python APIs" }
+        ]
+      },
+      {
+        "id": "cloud-tools",
+        "title": "CLOUD & DEVELOPMENT TOOLS",
+        "accent": "#00D9FF",
+        "skills": [
+          { "name": "AWS", "tag": "Cloud Computing" },
+          { "name": "Git", "tag": "Version Control" },
+          { "name": "GitHub", "tag": "Collaboration" }
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "heading": "MY PROFESSIONAL JOURNEY.",
+    "items": [
+      {
+        "role": "DATA ANALYTICS INTERN",
+        "company": "EDUFYI TECHSOLUTIONS",
+        "location": "Bangalore, India",
+        "duration": "May 2026 – June 2026",
+        "mode": "Offline Internship",
+        "responsibilities": [
+          "Assisted in deploying and analysing data to improve model performance.",
+          "Supported secure and scalable applications.",
+          "Monitored system performance.",
+          "Analysed resource usage to improve efficiency.",
+          "Gained hands-on experience with Data Analytics tools and basic analysis practices."
+        ]
+      }
+    ]
+  },
+  "projects": {
+    "heading": "IDEAS INTO REALITY.",
+    "subtitle": "Selected projects where intelligence meets engineering.",
+    "items": [
+      {
+        "id": "datapilot-ai",
+        "index": "01",
+        "title": "DataPilot AI",
+        "category": "AUTONOMOUS AGENTIC AI DATA ANALYST",
+        "year": "2026",
+        "description": "An intelligent Agentic AI Data Analyst designed to simplify the complete data analysis lifecycle through automation, statistical intelligence, and business insight generation.",
+        "technologies": [
+          "Python",
+          "Agentic AI",
+          "Pandas",
+          "NumPy",
+          "Statistical Analytics",
+          "Excel Automation",
+          "Data Visualization"
+        ],
+        "features": [
+          "Data ingestion",
+          "Automated data profiling",
+          "Data cleaning with human approval",
+          "Excel workbook automation",
+          "Statistical analytics",
+          "Dynamic visualizations",
+          "Executive business insight generation"
+        ],
+        "previewType": "datapilot"
+      },
+      {
+        "id": "senti-ai",
+        "index": "02",
+        "title": "Senti-AI",
+        "category": "SENTIMENT & EMOTION ANALYSIS WEB APPLICATION",
+        "year": "2026",
+        "description": "A full-stack NLP-powered web application that analyses sentiment and detects emotions from text inputs and CSV datasets.",
+        "technologies": [
+          "Python",
+          "Flask",
+          "VADER",
+          "TextBlob",
+          "NRCLex",
+          "NLP"
+        ],
+        "features": [
+          "Text sentiment analysis",
+          "Emotion detection",
+          "CSV dataset analysis",
+          "Sentiment insights"
+        ],
+        "previewType": "sentiai"
+      }
+    ]
+  },
+  "competitiveProgramming": {
+    "heading": "BUILT THROUGH CONSISTENCY.",
+    "subheading": "Every problem solved is another step forward.",
+    "platforms": [
+      {
+        "id": "leetcode",
+        "name": "LEETCODE",
+        "username": "711524BAD114",
+        "accent": "#FFA116",
+        "metrics": [
+          { "label": "Maximum Rating", "value": "1520" },
+          { "label": "Problems Solved", "value": "200+" },
+          { "label": "Global Ranking", "value": "Top 94.79%" }
+        ]
+      },
+      {
+        "id": "codechef",
+        "name": "CODECHEF",
+        "username": "prahaspathi",
+        "accent": "#00D9FF",
+        "metrics": [
+          { "label": "Maximum Rating", "value": "1168" },
+          { "label": "Problems Solved", "value": "350+" },
+          { "label": "Contests", "value": "51" }
+        ]
+      },
+      {
+        "id": "codechef-dsa",
+        "name": "CODECHEF DSA",
+        "username": "prahaspathi",
+        "accent": "#A78BFA",
+        "metrics": [
+          { "label": "DSA Contests", "value": "8" },
+          { "label": "Maximum Rating", "value": "1197" }
+        ]
+      }
+    ]
+  },
+  "achievements": [
+    {
+      "number": "01",
+      "title": "CodeXtreme 24-Hour Competition",
+      "description": "Top 120 in the CodeXtreme 24-hour intra-college competition.",
+      "tag": "Competitive Coding"
+    },
+    {
+      "number": "02",
+      "title": "Chandigarh AI Hackathon 2026",
+      "description": "Successfully built an AI video detection website as a team for Chandigarh AI Hackathon 2026.",
+      "tag": "Team AI Build"
+    },
+    {
+      "number": "03",
+      "title": "Adobe University Hackathon",
+      "description": "Participated in the Adobe University Hackathon.",
+      "tag": "National Hackathon"
+    }
+  ],
+  "certifications": {
+    "heading": "LEARNING NEVER STOPS.",
+    "items": [
+      {
+        "id": "coursera-ai-essentials",
+        "issuer": "Coursera",
+        "title": "Artificial Intelligence Essentials",
+        "year": "2025"
+      },
+      {
+        "id": "google-cloud-data-analytics",
+        "issuer": "Google Cloud",
+        "title": "Google Cloud Computing and Data Analytics",
+        "year": "2026"
+      },
+      {
+        "id": "aws-cloud-computing",
+        "issuer": "AWS",
+        "title": "AWS Cloud Computing",
+        "year": "2026"
+      }
+    ]
+  },
+  "aboutTraits": {
+    "heading": "CURIOUS BY NATURE. BUILDER BY CHOICE.",
+    "items": [
+      "Interested in Artificial Intelligence.",
+      "Passionate about Data Analytics.",
+      "Enjoys competitive programming.",
+      "Interested in building practical applications.",
+      "Continuously learning modern technologies."
+    ]
+  },
+  "contact": {
+    "heading": "HAVE AN IDEA? LET'S BUILD IT.",
+    "support": "I'm always interested in innovative ideas, meaningful projects, internships, and opportunities to collaborate."
+  }
+}
