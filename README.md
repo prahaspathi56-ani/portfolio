@@ -1,42 +1,78 @@
-# The Digital Universe of Prahaspathi V S
+# Prahaspathi V S — Portfolio
 
-A next-generation personal portfolio built for **Prahaspathi V S** — Artificial Intelligence & Data Science Engineer, Aspiring Data Analyst, AI Application Developer, and Full-Stack Developer.
+Personal site for **Prahaspathi V S**, B.Tech Artificial Intelligence & Data Science (KIT). The product is a content-driven React SPA with an optional Flask API for contact delivery and an in-browser NLP demo.
+
+**Stack:** React 19 · Vite 6 · Tailwind CSS 4 · Three.js / R3F · Framer Motion · GSAP · Lenis · Flask · gunicorn
+
+---
+
+## What this repository contains
+
+| Layer | Responsibility |
+| --- | --- |
+| `frontend/` | Single-page portfolio: sections, theming, motion, 3D hero, contact UI |
+| `backend/` | Small JSON API: health, contact (SMTP), sentiment (VADER / TextBlob / NRCLex) |
+| `frontend/src/data/` | All copy, metrics, and external URLs — edit here, not in components |
+
+The UI degrades cleanly when the API is offline: contact falls back to `mailto:`, and the Digital Lab sentiment panel uses a labeled client-side demo.
+
+---
 
 ## Architecture
 
 ```text
+Browser (Vite / static host)
+  │  GET  /                  React SPA
+  │  POST /api/contact       proxied in dev → Flask
+  │  POST /api/sentiment
+  │  GET  /api/health
+  ▼
+Flask (optional)
+  ├── routes/contact.py      validation → SMTP
+  ├── routes/sentiment.py    lexicon NLP
+  └── routes/health.py       SMTP + engine status
+```
+
+```text
 portfolio/
-├── frontend/                  # React + Vite + Tailwind CSS + R3F + Framer Motion + GSAP
-│   ├── public/
-│   │   ├── resume.pdf         # Downloadable resume PDF
-│   │   ├── favicon.svg        # Vector favicon
-│   │   ├── favicon.ico        # Classic ICO favicon
-│   │   └── images/            # OG preview & optional profile/certificate assets
+├── frontend/
+│   ├── public/              resume.pdf, favicons, optional images
 │   └── src/
-│       ├── animations/        # Scroll reveal, magnetic buttons, count-up animations
-│       ├── components/        # Navbar, 3D Hero Neural Canvas, Project Visuals, Cursor, Loader
-│       ├── data/              # Reusable JSON content & editable URL/config placeholders
-│       ├── hooks/             # Theme switcher, reduced motion, Lenis smooth scrolling
-│       ├── sections/          # Hero, Intro, About, Counters, Expertise, Experience, Projects, Coding, Achievements, Lab, Contact, Footer
-│       ├── styles/            # Tailwind v4 + dark/light theme CSS variables
-│       ├── App.jsx
-│       └── main.jsx
-└── backend/                   # Python Flask API for contact email dispatch & Digital Lab sentiment inference
-    ├── app.py
+│       ├── animations/      scroll reveal, magnetic controls, count-up
+│       ├── components/      navbar, loader, cursor, 3D hero canvas
+│       ├── data/            siteConfig.js + portfolioContent.json
+│       ├── hooks/           theme, reduced motion, Lenis
+│       ├── sections/        page composition (hero → footer)
+│       └── styles/          Tailwind v4 tokens (dark / light)
+└── backend/
+    ├── app.py               factory, CORS, security headers
     ├── routes/
-    │   ├── contact.py
-    │   ├── health.py
-    │   └── sentiment.py
-    ├── services/
-    │   ├── mail_service.py
-    │   └── sentiment_service.py
+    ├── services/            mail + sentiment
     ├── .env.example
     └── requirements.txt
 ```
 
-## Local Setup & Execution
+**Frontend notes**
 
-### 1. Frontend (React + Vite)
+- Vite proxies `/api/*` to `http://127.0.0.1:5000` in development.
+- Production bundles split `vendor`, `motion`, `three`, and `icons` via Rollup `manualChunks`.
+- `prefers-reduced-motion` disables Lenis, custom cursor, and heavy GSAP/R3F motion.
+- Skip-to-content link is present for keyboard users.
+
+---
+
+## Prerequisites
+
+- Node.js 20+ (LTS recommended)
+- npm 10+
+- Python 3.10+ (only if you run the API)
+- SMTP credentials (only if you want live contact email)
+
+---
+
+## Run locally
+
+### Frontend
 
 ```bash
 cd frontend
@@ -44,51 +80,145 @@ npm install
 npm run dev
 ```
 
-The frontend runs at `http://localhost:5173`.
-To create an optimized production bundle:
+App: [http://localhost:5173](http://localhost:5173)
 
-```bash
-cd frontend
-npm run build
-npm run preview
-```
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Vite dev server with `/api` proxy |
+| `npm run build` | Production build → `frontend/dist` |
+| `npm run preview` | Serve the production build locally |
 
-### 2. Backend (Python Flask — Optional for Live Contact SMTP & NLP API)
+### Backend (optional)
 
 ```bash
 cd backend
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS / Linux:
-# source .venv/bin/activate
+```
 
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python app.py
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 python app.py
 ```
 
-The Flask API runs at `http://127.0.0.1:5000` (Vite proxies `/api/*` automatically during development).
+API: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
-- **Contact Form**: If `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS` are configured in `backend/.env`, `POST /api/contact` sends email via TLS SMTP. When SMTP is not configured, the frontend automatically provides a clean `mailto:` fallback.
-- **Digital Lab Sentiment Demo**: `POST /api/sentiment` uses `vaderSentiment`, `TextBlob`, and `NRCLex` when running; if the backend is offline, the frontend transparently uses a clearly labeled client-side demo fallback.
+---
 
-## Editable Placeholders & Resume Sync
+## Environment
 
-Update links, profile photo, and certificate assets in [siteConfig.js](frontend/src/data/siteConfig.js):
-- `projects['datapilot-ai'].githubUrl` / `liveDemoUrl`
-- `projects['senti-ai'].githubUrl` / `liveDemoUrl`
-- `certifications['...'].certificateUrl` / `certificateImage`
-- `brand.profilePhotoUrl`
-- Replace `frontend/public/resume.pdf` with an updated resume PDF anytime while keeping the same filename.
+Copy `backend/.env.example` → `backend/.env`. Never commit `.env`.
 
-Update portfolio text and metrics in [portfolioContent.json](frontend/src/data/portfolioContent.json).
+| Variable | Required | Description |
+| --- | --- | --- |
+| `FLASK_ENV` | no | `development` enables Flask debug |
+| `PORT` | no | Default `5000` |
+| `CORS_ORIGINS` | production | Comma-separated allowed origins |
+| `SMTP_HOST` | for live mail | e.g. `smtp.gmail.com` |
+| `SMTP_PORT` | no | Default `587` (STARTTLS) |
+| `SMTP_USER` / `SMTP_PASS` | for live mail | SMTP credentials |
+| `CONTACT_RECIPIENT` | no | Inbox for form submissions |
 
-## Deployment
+Frontend (production only):
 
-- **Frontend**: Deploy `frontend/dist` (`npm run build`) to Vercel, Netlify, or Cloudflare Pages. Set `VITE_API_BASE_URL` if hosting the Flask backend on a separate domain.
-- **Backend**: Deploy `backend/` to Render, Railway, or Fly.io using:
-  ```bash
-  gunicorn app:app --bind 0.0.0.0:$PORT
-  ```
-  Configure `CORS_ORIGINS` and SMTP environment variables in your host's secret manager.
+| Variable | Description |
+| --- | --- |
+| `VITE_API_BASE_URL` | Absolute origin of the Flask host, e.g. `https://api.example.com`. Empty string uses same-origin `/api`. |
+
+---
+
+## HTTP API
+
+All responses are JSON. Errors use `{ "ok": false, "message": "..." }`.
+
+### `GET /api/health`
+
+Liveness plus capability flags (`smtpConfigured`, `sentimentEngine`).
+
+### `POST /api/contact`
+
+```json
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com",
+  "subject": "Internship inquiry",
+  "message": "Short note about the role and timeline."
+}
+```
+
+| Status | When |
+| --- | --- |
+| `200` | SMTP sent |
+| `400` | Field validation failed (`errors` map) |
+| `503` | SMTP not configured — client should use `mailto:` |
+| `500` | Dispatch failure — same fallback |
+
+Constraints: name 2–100, email ≤ 160, subject 2–160, message 10–3000 characters.
+
+### `POST /api/sentiment`
+
+```json
+{ "text": "The model is stable and the dashboard is clear." }
+```
+
+Text is required, max 2000 characters. Returns combined lexicon scores from VADER, TextBlob, and NRCLex when the process has those packages.
+
+---
+
+## Content and assets
+
+Keep presentation components dumb. Change copy and links in data files.
+
+| File | Owns |
+| --- | --- |
+| [`frontend/src/data/portfolioContent.json`](frontend/src/data/portfolioContent.json) | Headlines, about, metrics, experience, projects, CP stats, certifications |
+| [`frontend/src/data/siteConfig.js`](frontend/src/data/siteConfig.js) | Social URLs, GitHub/demo links, certificate assets, profile photo, API base |
+| [`frontend/public/resume.pdf`](frontend/public/resume.pdf) | Downloadable resume (keep this filename) |
+
+Empty `githubUrl` / `liveDemoUrl` / certificate URLs are omitted from the UI. Fill them when the repos and certs are public.
+
+Suggested `siteConfig` keys:
+
+- `projects['datapilot-ai']`, `projects['senti-ai']`
+- `certifications['coursera-ai-essentials']`, `google-cloud-data-analytics`, `aws-cloud-computing`
+- `brand.profilePhotoUrl` (e.g. `/images/profile.jpg`)
+
+---
+
+## Deploy
+
+**Frontend** — build `frontend` and publish `dist` to Vercel, Netlify, or Cloudflare Pages.
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+Set `VITE_API_BASE_URL` if the API is on another origin. Restrict that origin in `CORS_ORIGINS`.
+
+**Backend** — deploy `backend/` to Render, Railway, or Fly.io:
+
+```bash
+gunicorn app:app --bind 0.0.0.0:$PORT
+```
+
+Store SMTP secrets in the host’s secret manager, not in the repo.
+
+---
+
+## License
+
+Private personal project. Source is provided for review of this site; reuse of copy, resume, or personal data is not granted.
