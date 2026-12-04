@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Command, Menu, Moon, Sun, X } from 'lucide-react';
 import { siteConfig } from '../data/siteConfig';
 
 const NAV_ITEMS = [
@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { label: 'CONTACT', href: '#contact' },
 ];
 
-export function Navbar({ theme, toggleTheme }) {
+export function Navbar({ theme, toggleTheme, onOpenCommand }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('#home');
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -88,6 +88,16 @@ export function Navbar({ theme, toggleTheme }) {
 
         {/* Actions */}
         <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            aria-label="Open Command Palette (Ctrl+K)"
+            className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 font-mono-code text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[#00D9FF]/60 hover:text-[var(--text-primary)]"
+          >
+            <Command className="h-3.5 w-3.5 text-[#00D9FF]" />
+            <span>K</span>
+          </button>
+
           <button
             type="button"
             onClick={toggleTheme}

@@ -1,7 +1,8 @@
-import { Award, Code, ExternalLink, Terminal, Trophy } from 'lucide-react';
+import { Award, Code, Copy, ExternalLink, Terminal, Trophy } from 'lucide-react';
 import content from '../data/portfolioContent.json';
 import { siteConfig } from '../data/siteConfig';
 import { CountUpValue, SectionHeader, SectionReveal } from '../animations/Reveal';
+import { SpotlightCard } from '../components/SpotlightCard';
 
 function renderNumericOrText(val) {
   const match = /^(\d+)(\+?)$/.exec(String(val).trim());
@@ -9,7 +10,49 @@ function renderNumericOrText(val) {
   return <CountUpValue target={Number(match[1])} suffix={match[2]} />;
 }
 
-export function CompetitiveProgrammingSection() {
+function RadialGauge({ pct, color, label, value }) {
+  const r = 28;
+  const circ = 2 * Math.PI * r;
+  const dashOffset = circ - (pct / 100) * circ;
+  return (
+    <div className="flex items-center gap-4">
+      <div className="relative flex h-16 w-16 shrink-0 items-center justify-center">
+        <svg className="h-16 w-16 -rotate-90" viewBox="0 0 68 68" aria-hidden="true">
+          <circle
+            cx="34"
+            cy="34"
+            r={r}
+            fill="none"
+            stroke="rgba(148,163,184,0.16)"
+            strokeWidth="5"
+          />
+          <circle
+            cx="34"
+            cy="34"
+            r={r}
+            fill="none"
+            stroke={color}
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeDasharray={circ}
+            strokeDashoffset={dashOffset}
+          />
+        </svg>
+        <span className="absolute font-mono-code text-[11px] font-bold text-[var(--text-primary)]">
+          {pct}%
+        </span>
+      </div>
+      <div>
+        <p className="font-mono-code text-[11px] text-[var(--text-secondary)]">{label}</p>
+        <p className="font-display text-sm font-semibold" style={{ color }}>
+          {value}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function CompetitiveProgrammingSection({ onNotify }) {
   const { competitiveProgramming } = content;
 
   const platformUrls = {
@@ -24,8 +67,18 @@ export function CompetitiveProgrammingSection() {
     'codechef-dsa': Terminal,
   };
 
+  const handleCopyUser = async (username) => {
+    try {
+      await navigator.clipboard.writeText(username);
+      onNotify?.(`Copied handle: ${username}`);
+    } catch {
+      onNotify?.(username);
+    }
+  };
+
   return (
     <section id="coding" className="relative py-24 sm:py-32">
+      <div className="section-divider mx-auto mb-20 max-w-7xl opacity-60" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="COMPETITIVE PROGRAMMING"
@@ -39,7 +92,10 @@ export function CompetitiveProgrammingSection() {
             const url = platformUrls[plat.id];
             return (
               <SectionReveal key={plat.id} delay={idx * 0.08}>
-                <div className="flex h-full flex-col justify-between rounded-3xl p-6 sm:p-8 glass-panel glass-panel-hover">
+                <SpotlightCard
+                  spotlightColor={`${plat.accent}22`}
+                  className="flex h-full flex-col justify-between rounded-3xl p-6 sm:p-8"
+                >
                   <div>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -53,9 +109,15 @@ export function CompetitiveProgrammingSection() {
                           <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                             {plat.name}
                           </h3>
-                          <p className="font-mono-code text-xs text-[var(--text-secondary)]">
-                            @{plat.username}
-                          </p>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyUser(plat.username)}
+                            className="inline-flex items-center gap-1 font-mono-code text-xs text-[var(--text-secondary)] hover:text-[#00D9FF]"
+                            title="Copy username"
+                          >
+                            <span>@{plat.username}</span>
+                            <Copy className="h-3 w-3 opacity-70" />
+                          </button>
                         </div>
                       </div>
 
@@ -72,7 +134,7 @@ export function CompetitiveProgrammingSection() {
                       )}
                     </div>
 
-                    <div className="mt-7 space-y-4">
+                    <div className="mt-7 space-y-3.5">
                       {plat.metrics.map((metric) => (
                         <div
                           key={metric.label}
@@ -92,43 +154,34 @@ export function CompetitiveProgrammingSection() {
                     </div>
                   </div>
 
-                  {/* Actual progress bar visualization grounded directly in actual contest/problem counts */}
-                  <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
+                  {/* Radial gauge grounded directly in actual ratings & contest counts */}
+                  <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
                     {plat.id === 'leetcode' && (
-                      <div>
-                        <div className="mb-1.5 flex justify-between font-mono-code text-[11px] text-[var(--text-secondary)]">
-                          <span>Rating Milestone (vs 2000 target)</span>
-                          <span className="text-[#FFA116]">1520</span>
-                        </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                          <div className="h-full rounded-full bg-[#FFA116]" style={{ width: '76%' }} />
-                        </div>
-                      </div>
+                      <RadialGauge
+                        pct={76}
+                        color="#FFA116"
+                        label="Rating Progress (1520 / 2000 Goal)"
+                        value="Top 94.79% Global"
+                      />
                     )}
                     {plat.id === 'codechef' && (
-                      <div>
-                        <div className="mb-1.5 flex justify-between font-mono-code text-[11px] text-[var(--text-secondary)]">
-                          <span>Contest Consistency</span>
-                          <span className="text-[#00D9FF]">51 Contests</span>
-                        </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                          <div className="h-full rounded-full bg-[#00D9FF]" style={{ width: '85%' }} />
-                        </div>
-                      </div>
+                      <RadialGauge
+                        pct={85}
+                        color="#00D9FF"
+                        label="Contest Endurance (51 / 60 Milestone)"
+                        value="350+ Problems Solved"
+                      />
                     )}
                     {plat.id === 'codechef-dsa' && (
-                      <div>
-                        <div className="mb-1.5 flex justify-between font-mono-code text-[11px] text-[var(--text-secondary)]">
-                          <span>DSA Track Progress</span>
-                          <span className="text-[#A78BFA]">1197 Peak</span>
-                        </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                          <div className="h-full rounded-full bg-[#A78BFA]" style={{ width: '72%' }} />
-                        </div>
-                      </div>
+                      <RadialGauge
+                        pct={72}
+                        color="#A78BFA"
+                        label="DSA Track Momentum"
+                        value="8 Contests • 1197 Peak"
+                      />
                     )}
                   </div>
-                </div>
+                </SpotlightCard>
               </SectionReveal>
             );
           })}

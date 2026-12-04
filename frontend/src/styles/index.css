@@ -126,6 +126,39 @@ html.light .text-gradient-universe {
   outline-offset: 3px;
 }
 
+/* Smooth infinite marquee for tech stack strip */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle section hairline divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(101, 91, 255, 0.25) 25%,
+    rgba(0, 217, 255, 0.35) 50%,
+    rgba(167, 139, 250, 0.25) 75%,
+    transparent 100%
+  );
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
